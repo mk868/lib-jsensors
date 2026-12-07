@@ -1,0 +1,21 @@
+### common
+--include-var libsensors_version
+--include-function sensors_init
+--include-function sensors_strerror
+
+
+### chips
+--include-struct sensors_bus_id
+--include-struct sensors_chip_name
+--include-function sensors_get_detected_chips
+--include-function sensors_snprintf_chip_name
+--include-function sensors_get_adapter_name
+
+
+### features
+--include-struct sensors_feature
+--include-struct sensors_subfeature
+--include-function sensors_get_features
+--include-function sensors_get_all_subfeatures
+--include-function sensors_get_label
+--include-function sensors_get_value

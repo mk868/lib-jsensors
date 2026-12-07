@@ -136,6 +136,26 @@
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.6.4</version>
+        <executions>
+          <execution>
+            <id>jextract-libsensors5</id>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <phase>generate-sources</phase>
+            <configuration>
+              <executable>${jextract.bin}</executable>
+              <commandlineArgs>
+                --target-package ${jextract.package}.libsensors5
+                --output "${generated.sources.directory}"
+                --library ":libsensors.so.5"
+                -I "${project.basedir}/../lm-sensors/lib"
+                "@${project.basedir}/src/jextract/libsensors5-includes.txt"
+                "${project.basedir}/src/jextract/libsensors.h"
+              </commandlineArgs>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
       <!-- tests -->
       <plugin>
@@ -237,11 +257,6 @@ limitations under the License.
                 </goals>
               </execution>
             </executions>
-          </plugin>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-resources-plugin</artifactId>
-            <version>3.5.0</version>
           </plugin>
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
