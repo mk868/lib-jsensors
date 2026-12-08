@@ -15,12 +15,21 @@
  */
 package eu.softpol.lib.jsensors.internal;
 
+import java.lang.foreign.FunctionDescriptor;
+import java.lang.foreign.Linker;
 import java.lang.foreign.MemorySegment;
+import java.lang.foreign.ValueLayout;
+import java.lang.invoke.MethodHandle;
 import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 
 public class FFMUtil {
+
+  private static final MethodHandle FREE = Linker.nativeLinker().downcallHandle(
+      Linker.nativeLinker().defaultLookup().find("free").orElseThrow(),
+      FunctionDescriptor.ofVoid(ValueLayout.ADDRESS)
+  );
 
   private FFMUtil() {
   }
@@ -39,5 +48,16 @@ public class FFMUtil {
 
   public static boolean isNull(MemorySegment memorySegment) {
     return MemorySegment.NULL.equals(memorySegment);
+  }
+
+  /// Releases memory allocated by the C library, e.g. a string returned by a native function
+  ///
+  /// @param memorySegment the pointer to release
+  public static void free(MemorySegment memorySegment) {
+    try {
+      FREE.invokeExact(memorySegment);
+    } catch (Throwable ex) {
+      throw new IllegalStateException("free() failed", ex);
+    }
   }
 }
