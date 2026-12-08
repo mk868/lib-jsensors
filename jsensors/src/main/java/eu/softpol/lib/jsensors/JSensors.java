@@ -16,6 +16,7 @@
 package eu.softpol.lib.jsensors;
 
 import eu.softpol.lib.jsensors.internal.libsensors5.Libsensors5JSensors;
+import java.util.List;
 
 /// Entry point for the JSensors library
 ///
@@ -26,6 +27,14 @@ public interface JSensors {
   ///
   /// @return a string representing the version, for example `3.6.0`
   String version();
+
+  /// Retrieves the chips detected by libsensors.
+  ///
+  /// The list is read once, when the library is initialized, chips added later are not visible
+  /// until the JVM restarts.
+  ///
+  /// @return the detected chips, empty if there are none
+  List<Chip> chips();
 
   /// Provides the default implementation of the {@link JSensors} interface.
   ///
