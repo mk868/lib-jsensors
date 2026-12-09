@@ -37,4 +37,10 @@ public interface Subfeature {
   ///
   /// @return `true` if writable
   boolean writable();
+
+  /// Reads the current value, with the configuration's `compute` rules applied.
+  ///
+  /// @return the value in the libsensors units: °C, V, A, W, J, RPM, % (humidity)
+  /// @throws JSensorsException if the value cannot be read, e.g. the subfeature is not readable
+  double read();
 }

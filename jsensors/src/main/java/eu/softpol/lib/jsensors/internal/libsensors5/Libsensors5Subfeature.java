@@ -15,8 +15,11 @@
  */
 package eu.softpol.lib.jsensors.internal.libsensors5;
 
+import eu.softpol.lib.jsensors.JSensorsException;
 import eu.softpol.lib.jsensors.Subfeature;
 import eu.softpol.lib.jsensors.SubfeatureType;
+import eu.softpol.lib.jsensors.internal.ffm.libsensors5.libsensors_h;
+import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 
 /// @param chip   the `sensors_chip_name` owned by libsensors, valid until `sensors_cleanup`
@@ -30,4 +33,18 @@ record Libsensors5Subfeature(
     int number
 ) implements Subfeature {
 
+  @Override
+  public double read() {
+    synchronized (Libsensors5JSensors.LOCK) {
+      try (var arena = Arena.ofConfined()) {
+        var value = arena.allocate(libsensors_h.C_DOUBLE);
+        int err = libsensors_h.sensors_get_value(chip, number, value);
+        if (err != 0) {
+          throw new JSensorsException("Cannot read %s: %s"
+              .formatted(name, Libsensors5JSensors.strerror(err)));
+        }
+        return value.get(libsensors_h.C_DOUBLE, 0);
+      }
+    }
+  }
 }
