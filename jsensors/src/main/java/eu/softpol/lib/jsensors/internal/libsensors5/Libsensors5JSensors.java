@@ -91,7 +91,7 @@ public final class Libsensors5JSensors implements JSensors {
       var chips = new ArrayList<Chip>();
       MemorySegment chip;
       while (!isNull(chip = libsensors_h.sensors_get_detected_chips(MemorySegment.NULL, nr))) {
-        chips.add(new Chip(
+        chips.add(new Libsensors5Chip(
             chipName(chip, arena),
             toNullableString(libsensors_h.sensors_get_adapter_name(sensors_chip_name.bus(chip))),
             readFeatures(chip, arena)
@@ -116,7 +116,7 @@ public final class Libsensors5JSensors implements JSensors {
     MemorySegment feature;
     while (!isNull(feature = libsensors_h.sensors_get_features(chip, nr))) {
       var name = toNonNullString(sensors_feature.name(feature));
-      features.add(new Feature(
+      features.add(new Libsensors5Feature(
           name,
           label(chip, feature, name),
           Libsensors5Types.featureType(sensors_feature.type(feature)),
