@@ -19,23 +19,33 @@ import java.util.List;
 import java.util.Optional;
 
 /// A single measured quantity of a {@link Chip}, e.g. `temp1`
-///
-/// @param name        the feature name, e.g. `temp1`
-/// @param label       the label from the configuration or the driver, e.g. `Package id 0`, the
-///                    name if there is none
-/// @param type        the feature type
-/// @param subfeatures the values of the feature, e.g. the input and the critical limit
-public record Feature(String name, String label, FeatureType type, List<Subfeature> subfeatures) {
+public interface Feature {
 
-  public Feature {
-    subfeatures = List.copyOf(subfeatures);
-  }
+  /// The feature name
+  ///
+  /// @return the name, e.g. `temp1`
+  String name();
+
+  /// The label from the configuration or the driver
+  ///
+  /// @return the label, e.g. `Package id 0`, the name if there is none
+  String label();
+
+  /// The feature type
+  ///
+  /// @return the type
+  FeatureType type();
+
+  /// The values of the feature, e.g. the input and the critical limit
+  ///
+  /// @return the subfeatures
+  List<Subfeature> subfeatures();
 
   /// Find subfeature by its type
   ///
   /// @param type the subfeature type to look for
   /// @return the first subfeature of the given type, empty if the feature has none
-  public Optional<Subfeature> subfeature(SubfeatureType type) {
-    return subfeatures.stream().filter(s -> s.type() == type).findFirst();
+  default Optional<Subfeature> subfeature(SubfeatureType type) {
+    return subfeatures().stream().filter(s -> s.type() == type).findFirst();
   }
 }

@@ -19,13 +19,20 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 /// A chip detected by libsensors, e.g. a temperature sensor of the CPU
-///
-/// @param name     the chip name as printed by the `sensors` command, e.g. `coretemp-isa-0000`
-/// @param adapter  the name of the bus adapter, e.g. `ISA adapter`, `null` if unknown
-/// @param features the features of the chip
-public record Chip(String name, @Nullable String adapter, List<Feature> features) {
+public interface Chip {
 
-  public Chip {
-    features = List.copyOf(features);
-  }
+  /// The chip name as printed by the `sensors` command
+  ///
+  /// @return the name, e.g. `coretemp-isa-0000`
+  String name();
+
+  /// The name of the bus adapter
+  ///
+  /// @return the adapter name, e.g. `ISA adapter`, `null` if unknown
+  @Nullable String adapter();
+
+  /// The features of the chip
+  ///
+  /// @return the features
+  List<Feature> features();
 }
