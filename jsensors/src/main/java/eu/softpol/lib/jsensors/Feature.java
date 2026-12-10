@@ -16,6 +16,7 @@
 package eu.softpol.lib.jsensors;
 
 import java.util.List;
+import java.util.Optional;
 
 /// A single measured quantity of a {@link Chip}, e.g. `temp1`
 ///
@@ -28,5 +29,13 @@ public record Feature(String name, String label, FeatureType type, List<Subfeatu
 
   public Feature {
     subfeatures = List.copyOf(subfeatures);
+  }
+
+  /// Find subfeature by it's type
+  ///
+  /// @param type the value
+  /// @return the first subfeature of the given type, empty if the feature has none
+  public Optional<Subfeature> subfeature(SubfeatureType type) {
+    return subfeatures.stream().filter(s -> s.type() == type).findFirst();
   }
 }
