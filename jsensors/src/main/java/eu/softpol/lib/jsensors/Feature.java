@@ -31,9 +31,9 @@ public record Feature(String name, String label, FeatureType type, List<Subfeatu
     subfeatures = List.copyOf(subfeatures);
   }
 
-  /// Find subfeature by it's type
+  /// Find subfeature by its type
   ///
-  /// @param type the value
+  /// @param type the subfeature type to look for
   /// @return the first subfeature of the given type, empty if the feature has none
   public Optional<Subfeature> subfeature(SubfeatureType type) {
     return subfeatures.stream().filter(s -> s.type() == type).findFirst();

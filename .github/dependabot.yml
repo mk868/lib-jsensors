@@ -9,6 +9,8 @@ updates:
   - package-ecosystem: "maven"
     directories:
       - "/jsensors"
+      - "/jsensors-it"
+      - "/examples/basics"
     schedule:
       interval: "weekly"
     groups:
