@@ -40,7 +40,8 @@ jobs:
 
   test-it:
     needs: build
-    runs-on: ubuntu-latest
+    # the board described in jsensors-it Defs, GitHub hosted runners have no hwmon devices
+    runs-on: self-hosted
     steps:
       - uses: actions/checkout@v7
 
