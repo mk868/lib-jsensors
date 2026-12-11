@@ -1,0 +1,40 @@
+name: "[Manual] Prepare SNAPSHOT"
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Next version (-SNAPSHOT will be added automatically)'
+        required: true
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Set snapshot version
+        env:
+          RELEASE_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          SNAPSHOT_VERSION="${RELEASE_VERSION}-SNAPSHOT"
+          ./mvnw -B -ntp -f jsensors/pom.xml versions:set -DnewVersion=$SNAPSHOT_VERSION -DgenerateBackupPoms=false -DupdateBuildOutputTimestampPolicy=never
+          ./mvnw -B -ntp -f jsensors-it/pom.xml versions:set -DnewVersion=$SNAPSHOT_VERSION -DgenerateBackupPoms=false
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          title: 'Prepare development ${{ github.event.inputs.version }}-SNAPSHOT'
+          body: 'Automated preparation of ${{ github.event.inputs.version }}-SNAPSHOT'
+          commit-message: 'Set version to ${{ github.event.inputs.version }}-SNAPSHOT'
+          branch: 'snapshot-${{ github.event.inputs.version }}-SNAPSHOT'
