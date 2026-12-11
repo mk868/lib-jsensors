@@ -15,6 +15,8 @@
  */
 package eu.softpol.lib.jsensors;
 
+import static eu.softpol.lib.jsensors.internal.ArgCheck.checkNonNull;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -46,6 +48,7 @@ public interface Feature {
   /// @param type the subfeature type to look for
   /// @return the first subfeature of the given type, empty if the feature has none
   default Optional<Subfeature> subfeature(SubfeatureType type) {
+    checkNonNull(type, "type");
     return subfeatures().stream().filter(s -> s.type() == type).findFirst();
   }
 }

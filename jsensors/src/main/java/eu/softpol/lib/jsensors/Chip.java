@@ -15,6 +15,8 @@
  */
 package eu.softpol.lib.jsensors;
 
+import static eu.softpol.lib.jsensors.internal.ArgCheck.checkNonNull;
+
 import java.util.List;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
@@ -42,6 +44,7 @@ public interface Chip {
   /// @param name the feature name, e.g. `temp1`
   /// @return the feature, empty if the chip has none with this name
   default Optional<Feature> feature(String name) {
+    checkNonNull(name, "name");
     return features().stream().filter(f -> f.name().equals(name)).findFirst();
   }
 }
