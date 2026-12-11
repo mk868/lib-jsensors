@@ -17,6 +17,7 @@ package eu.softpol.lib.jsensors;
 
 import eu.softpol.lib.jsensors.internal.libsensors5.Libsensors5JSensors;
 import java.util.List;
+import java.util.Optional;
 
 /// Entry point for the JSensors library
 ///
@@ -35,6 +36,14 @@ public interface JSensors {
   ///
   /// @return the detected chips, empty if there are none
   List<Chip> chips();
+
+  /// Find chip by its name
+  ///
+  /// @param name the chip name as printed by the `sensors` command, e.g. `coretemp-isa-0000`
+  /// @return the chip, empty if no chip with this name has been detected
+  default Optional<Chip> chip(String name) {
+    return chips().stream().filter(c -> c.name().equals(name)).findFirst();
+  }
 
   /// Provides the default implementation of the {@link JSensors} interface.
   ///

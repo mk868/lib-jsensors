@@ -16,6 +16,7 @@
 package eu.softpol.lib.jsensors;
 
 import java.util.List;
+import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
 /// A chip detected by libsensors, e.g. a temperature sensor of the CPU
@@ -35,4 +36,12 @@ public interface Chip {
   ///
   /// @return the features
   List<Feature> features();
+
+  /// Find feature by its name
+  ///
+  /// @param name the feature name, e.g. `temp1`
+  /// @return the feature, empty if the chip has none with this name
+  default Optional<Feature> feature(String name) {
+    return features().stream().filter(f -> f.name().equals(name)).findFirst();
+  }
 }

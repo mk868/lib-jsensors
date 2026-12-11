@@ -47,4 +47,11 @@ record Libsensors5Subfeature(
       }
     }
   }
+
+  /// Skips the native handles, `chip` and `number` mean nothing to the user
+  @Override
+  public String toString() {
+    return "Libsensors5Subfeature[name=%s, type=%s, readable=%s, writable=%s]"
+        .formatted(name, type, readable, writable);
+  }
 }
