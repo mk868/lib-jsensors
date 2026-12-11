@@ -34,7 +34,8 @@ public class LibDiscovery {
     try {
       // triggering class initialization
       MethodHandles.lookup().ensureInitialized(clazz);
-    } catch (ExceptionInInitializerError | IllegalAccessException ex) {
+      // the first failure throws ExceptionInInitializerError, every later attempt NoClassDefFoundError
+    } catch (ExceptionInInitializerError | NoClassDefFoundError | IllegalAccessException ex) {
       throw cannotOpenLibrary(libName, ex);
     }
   }
