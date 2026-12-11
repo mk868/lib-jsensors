@@ -47,4 +47,18 @@ class LibDiscoveryTest {
         .isInstanceOf(JSensorsException.class)
         .hasMessageStartingWith("Cannot open foobar.");
   }
+
+  @Test
+  void tryToInitLibrary_throwOnEveryCallWhenCannotLoadLibrary() {
+    // GIVEN
+    var generatedClass = foobar_h.class;
+    var libName = "foobar";
+
+    // WHEN-THEN
+    for (var i = 0; i < 2; i++) {
+      assertThatThrownBy(() -> LibDiscovery.tryToInitLibrary(generatedClass, libName))
+          .isInstanceOf(JSensorsException.class)
+          .hasMessageStartingWith("Cannot open foobar.");
+    }
+  }
 }
