@@ -6,3 +6,5 @@ RUN apt-get update \
       ca-certificates libsensors5 \
  && ldconfig -p | grep 'libsensors\.so\.5' \
  && rm -rf /var/lib/apt/lists/*
+
+COPY docker/it-labels.conf /etc/sensors.d/jsensors-it.conf

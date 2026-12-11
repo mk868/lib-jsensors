@@ -13,6 +13,12 @@ public class Defs {
       "temp1",
       FeatureType.TEMP,
       List.of("temp1_input"));
+  // label from docker/it-labels.conf, UTF-8 on purpose
+  private static final TestFeature GPU_TEMP1 = new TestFeature(
+      "temp1",
+      "GPU température",
+      FeatureType.TEMP,
+      List.of("temp1_input"));
 
   private static final TestChip CHIP_CPU_THERMAL = new TestChip(
       "cpu_thermal-virtual-0",
@@ -21,7 +27,7 @@ public class Defs {
   private static final TestChip CHIP_GPU_THERMAL = new TestChip(
       "gpu_thermal-virtual-0",
       "Virtual device",
-      List.of(TEMP1));
+      List.of(GPU_TEMP1));
 
   // chips in the system
   public static final List<TestChip> CHIPS = List.of(
