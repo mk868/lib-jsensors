@@ -21,4 +21,5 @@ module eu.softpol.lib.jsensors {
   requires org.jspecify;
 
   exports eu.softpol.lib.jsensors;
+  exports eu.softpol.lib.jsensors.mock;
 }
