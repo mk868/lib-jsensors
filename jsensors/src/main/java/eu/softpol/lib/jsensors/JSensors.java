@@ -15,6 +15,8 @@
  */
 package eu.softpol.lib.jsensors;
 
+import static eu.softpol.lib.jsensors.internal.ArgCheck.checkNonNull;
+
 import eu.softpol.lib.jsensors.internal.libsensors5.Libsensors5JSensors;
 import java.util.List;
 import java.util.Optional;
@@ -42,6 +44,7 @@ public interface JSensors {
   /// @param name the chip name as printed by the `sensors` command, e.g. `coretemp-isa-0000`
   /// @return the chip, empty if no chip with this name has been detected
   default Optional<Chip> chip(String name) {
+    checkNonNull(name, "name");
     return chips().stream().filter(c -> c.name().equals(name)).findFirst();
   }
 
