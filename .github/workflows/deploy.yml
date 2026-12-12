@@ -40,7 +40,7 @@ jobs:
           MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
           MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
         run: |
-          ./prepare.sh
+          ./prepare-lm-sensors.sh
           ./mvnw -B -ntp -f jsensors/pom.xml -P release deploy -DskipTests -Dgpg.signer=bc
 
   create_tag:

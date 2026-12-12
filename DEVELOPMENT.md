@@ -8,6 +8,6 @@
 ## How to build
 
 ```shell
-./prepare.sh
+./prepare-lm-sensors.sh
 ./mvnw package
 ```

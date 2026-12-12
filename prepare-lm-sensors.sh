@@ -11,7 +11,7 @@ function git_checkout() {
   git clone --depth 1 --branch "$tag" -c advice.detachedHead=false "$url" "$dir_name"
 }
 
-git_checkout V3-6-0 https://github.com/lm-sensors/lm-sensors.git lm-sensors
+git_checkout V3-6-2 https://github.com/lm-sensors/lm-sensors.git lm-sensors
 
 
 echo "Done"
