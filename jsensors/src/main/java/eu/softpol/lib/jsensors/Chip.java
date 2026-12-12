@@ -47,4 +47,16 @@ public interface Chip {
     checkNonNull(name, "name");
     return features().stream().filter(f -> f.name().equals(name)).findFirst();
   }
+
+  /// Find feature by its label
+  ///
+  /// Useful when feature numbers vary between machines, e.g. the coretemp core temperatures are
+  /// numbered by the internal core IDs, which may skip.
+  ///
+  /// @param label the label to look for, e.g. `Core 0`
+  /// @return the first feature with the given label, empty if the chip has none
+  default Optional<Feature> featureByLabel(String label) {
+    checkNonNull(label, "label");
+    return features().stream().filter(f -> f.label().equals(label)).findFirst();
+  }
 }

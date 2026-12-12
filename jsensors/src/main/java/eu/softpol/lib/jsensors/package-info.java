@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/// The libsensors bindings for Java.
+///
+/// Start with [JSensors#getInstance()].
+/// For tests without hardware, see [eu.softpol.lib.jsensors.mock.JSensorsMock].
 @NullMarked
 package eu.softpol.lib.jsensors;
 
