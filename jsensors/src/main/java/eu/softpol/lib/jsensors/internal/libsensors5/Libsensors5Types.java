@@ -33,9 +33,11 @@ final class Libsensors5Types {
       entry(SENSORS_FEATURE_ENERGY(), FeatureType.ENERGY),
       entry(SENSORS_FEATURE_CURR(), FeatureType.CURR),
       entry(SENSORS_FEATURE_HUMIDITY(), FeatureType.HUMIDITY),
+      entry(SENSORS_FEATURE_PWM(), FeatureType.PWM),
       entry(SENSORS_FEATURE_VID(), FeatureType.VID),
       entry(SENSORS_FEATURE_INTRUSION(), FeatureType.INTRUSION),
       entry(SENSORS_FEATURE_BEEP_ENABLE(), FeatureType.BEEP_ENABLE),
+      entry(SENSORS_FEATURE_FREQ(), FeatureType.FREQ),
       entry(SENSORS_FEATURE_UNKNOWN(), FeatureType.UNKNOWN)
   );
 
@@ -48,6 +50,8 @@ final class Libsensors5Types {
       entry(SENSORS_SUBFEATURE_IN_AVERAGE(), SubfeatureType.IN_AVERAGE),
       entry(SENSORS_SUBFEATURE_IN_LOWEST(), SubfeatureType.IN_LOWEST),
       entry(SENSORS_SUBFEATURE_IN_HIGHEST(), SubfeatureType.IN_HIGHEST),
+      entry(SENSORS_SUBFEATURE_IN_RATED_MIN(), SubfeatureType.IN_RATED_MIN),
+      entry(SENSORS_SUBFEATURE_IN_RATED_MAX(), SubfeatureType.IN_RATED_MAX),
       entry(SENSORS_SUBFEATURE_IN_ALARM(), SubfeatureType.IN_ALARM),
       entry(SENSORS_SUBFEATURE_IN_MIN_ALARM(), SubfeatureType.IN_MIN_ALARM),
       entry(SENSORS_SUBFEATURE_IN_MAX_ALARM(), SubfeatureType.IN_MAX_ALARM),
@@ -99,6 +103,8 @@ final class Libsensors5Types {
       entry(SENSORS_SUBFEATURE_POWER_CRIT(), SubfeatureType.POWER_CRIT),
       entry(SENSORS_SUBFEATURE_POWER_MIN(), SubfeatureType.POWER_MIN),
       entry(SENSORS_SUBFEATURE_POWER_LCRIT(), SubfeatureType.POWER_LCRIT),
+      entry(SENSORS_SUBFEATURE_POWER_RATED_MIN(), SubfeatureType.POWER_RATED_MIN),
+      entry(SENSORS_SUBFEATURE_POWER_RATED_MAX(), SubfeatureType.POWER_RATED_MAX),
       entry(SENSORS_SUBFEATURE_POWER_AVERAGE_INTERVAL(), SubfeatureType.POWER_AVERAGE_INTERVAL),
       entry(SENSORS_SUBFEATURE_POWER_ALARM(), SubfeatureType.POWER_ALARM),
       entry(SENSORS_SUBFEATURE_POWER_CAP_ALARM(), SubfeatureType.POWER_CAP_ALARM),
@@ -115,6 +121,8 @@ final class Libsensors5Types {
       entry(SENSORS_SUBFEATURE_CURR_AVERAGE(), SubfeatureType.CURR_AVERAGE),
       entry(SENSORS_SUBFEATURE_CURR_LOWEST(), SubfeatureType.CURR_LOWEST),
       entry(SENSORS_SUBFEATURE_CURR_HIGHEST(), SubfeatureType.CURR_HIGHEST),
+      entry(SENSORS_SUBFEATURE_CURR_RATED_MIN(), SubfeatureType.CURR_RATED_MIN),
+      entry(SENSORS_SUBFEATURE_CURR_RATED_MAX(), SubfeatureType.CURR_RATED_MAX),
       entry(SENSORS_SUBFEATURE_CURR_ALARM(), SubfeatureType.CURR_ALARM),
       entry(SENSORS_SUBFEATURE_CURR_MIN_ALARM(), SubfeatureType.CURR_MIN_ALARM),
       entry(SENSORS_SUBFEATURE_CURR_MAX_ALARM(), SubfeatureType.CURR_MAX_ALARM),
@@ -122,10 +130,15 @@ final class Libsensors5Types {
       entry(SENSORS_SUBFEATURE_CURR_LCRIT_ALARM(), SubfeatureType.CURR_LCRIT_ALARM),
       entry(SENSORS_SUBFEATURE_CURR_CRIT_ALARM(), SubfeatureType.CURR_CRIT_ALARM),
       entry(SENSORS_SUBFEATURE_HUMIDITY_INPUT(), SubfeatureType.HUMIDITY_INPUT),
+      entry(SENSORS_SUBFEATURE_PWM_IO(), SubfeatureType.PWM_IO),
+      entry(SENSORS_SUBFEATURE_PWM_FREQ(), SubfeatureType.PWM_FREQ),
+      entry(SENSORS_SUBFEATURE_PWM_ENABLE(), SubfeatureType.PWM_ENABLE),
+      entry(SENSORS_SUBFEATURE_PWM_MODE(), SubfeatureType.PWM_MODE),
       entry(SENSORS_SUBFEATURE_VID(), SubfeatureType.VID),
       entry(SENSORS_SUBFEATURE_INTRUSION_ALARM(), SubfeatureType.INTRUSION_ALARM),
       entry(SENSORS_SUBFEATURE_INTRUSION_BEEP(), SubfeatureType.INTRUSION_BEEP),
       entry(SENSORS_SUBFEATURE_BEEP_ENABLE(), SubfeatureType.BEEP_ENABLE),
+      entry(SENSORS_SUBFEATURE_FREQ_INPUT(), SubfeatureType.FREQ_INPUT),
       entry(SENSORS_SUBFEATURE_UNKNOWN(), SubfeatureType.UNKNOWN)
   );
 

@@ -34,7 +34,7 @@ jobs:
 
       - name: Build with Maven
         run: |
-          ./prepare.sh
+          ./prepare-lm-sensors.sh
           ./mvnw -B -ntp -f jsensors/pom.xml install
           ./mvnw -B -ntp -f jsensors-it/pom.xml package
 
@@ -60,7 +60,7 @@ jobs:
 
       - name: Test IT
         run: |
-          ./prepare.sh
+          ./prepare-lm-sensors.sh
           ./prepare-docker-images.sh
           ./mvnw -B -ntp -f jsensors/pom.xml install -DskipTests
           ./mvnw -B -ntp -f jsensors-it/pom.xml verify -Dgroups=container-launcher
@@ -90,7 +90,7 @@ jobs:
         # the native profile is activated on the host only to resolve its dependencies for the
         # offline builder container, the image itself is built by NativeBuildIT
         run: |
-          ./prepare.sh
+          ./prepare-lm-sensors.sh
           docker build -f docker/it-native-builder.Dockerfile -t lib-jsensors-it:native-builder .
           ./mvnw -B -ntp -f jsensors/pom.xml install -DskipTests
           ./mvnw -B -ntp -f jsensors-it/pom.xml verify -Pnative -DskipNativeTests -Dgroups=native-build
@@ -128,7 +128,7 @@ jobs:
 
       - name: Test native IT
         run: |
-          ./prepare.sh
+          ./prepare-lm-sensors.sh
           ./prepare-docker-images.sh
           ./mvnw -B -ntp -f jsensors/pom.xml install -DskipTests
           ./mvnw -B -ntp -f jsensors-it/pom.xml verify -Dgroups=native-container-launcher -Djsensors.it.native.prebuilt=true

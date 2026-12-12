@@ -24,9 +24,11 @@ public enum FeatureType {
   ENERGY,
   CURR,
   HUMIDITY,
+  PWM,
   VID,
   INTRUSION,
   BEEP_ENABLE,
+  FREQ,
   /// The type is unknown to JSensors, e.g. added in a newer libsensors version
   UNKNOWN
 }
