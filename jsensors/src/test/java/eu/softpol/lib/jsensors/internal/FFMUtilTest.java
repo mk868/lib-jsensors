@@ -15,9 +15,15 @@
  */
 package eu.softpol.lib.jsensors.internal;
 
+import static java.lang.foreign.ValueLayout.ADDRESS;
+import static java.lang.foreign.ValueLayout.JAVA_LONG;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.lang.foreign.Arena;
+import java.lang.foreign.FunctionDescriptor;
+import java.lang.foreign.Linker;
 import java.lang.foreign.MemorySegment;
 import org.junit.jupiter.api.Test;
 
@@ -37,5 +43,56 @@ class FFMUtilTest {
   @Test
   void toNullableString_returnsNullForNullAddress() {
     assertThat(FFMUtil.toNullableString(MemorySegment.NULL)).isNull();
+  }
+
+  @Test
+  void toNullableString_returnsString() {
+    try (var arena = Arena.ofConfined()) {
+      assertThat(FFMUtil.toNullableString(arena.allocateFrom("temp1"))).isEqualTo("temp1");
+    }
+  }
+
+  @Test
+  void toNonNullString_returnsString() {
+    try (var arena = Arena.ofConfined()) {
+      assertThat(FFMUtil.toNonNullString(arena.allocateFrom("temp1"))).isEqualTo("temp1");
+    }
+  }
+
+  @Test
+  void toNonNullString_throwsForNullAddress() {
+    assertThatThrownBy(() -> FFMUtil.toNonNullString(MemorySegment.NULL))
+        .isInstanceOf(NullPointerException.class);
+  }
+
+  @Test
+  void isNull_returnsTrueForNullAddress() {
+    assertThat(FFMUtil.isNull(MemorySegment.NULL)).isTrue();
+  }
+
+  @Test
+  void isNull_returnsFalseForNonNullAddress() {
+    try (var arena = Arena.ofConfined()) {
+      assertThat(FFMUtil.isNull(arena.allocate(1))).isFalse();
+    }
+  }
+
+  @Test
+  void free_releasesMemoryAllocatedByTheCLibrary() throws Throwable {
+    // GIVEN: memory from malloc, like the labels returned by sensors_get_label
+    var linker = Linker.nativeLinker();
+    var malloc = linker.downcallHandle(linker.defaultLookup().find("malloc").orElseThrow(),
+        FunctionDescriptor.of(ADDRESS, JAVA_LONG));
+    var memory = (MemorySegment) malloc.invokeExact(16L);
+    assertThat(FFMUtil.isNull(memory)).isFalse();
+
+    // WHEN-THEN
+    assertThatCode(() -> FFMUtil.free(memory)).doesNotThrowAnyException();
+  }
+
+  @Test
+  void free_acceptsNullAddress() {
+    // like free(NULL) in C
+    assertThatCode(() -> FFMUtil.free(MemorySegment.NULL)).doesNotThrowAnyException();
   }
 }
