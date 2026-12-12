@@ -51,4 +51,31 @@ public interface Feature {
     checkNonNull(type, "type");
     return subfeatures().stream().filter(s -> s.type() == type).findFirst();
   }
+
+  /// Find the main value of the feature, the one printed by the `sensors` command
+  ///
+  /// E.g. [SubfeatureType#TEMP_INPUT] of a [FeatureType#TEMP] feature. A [FeatureType#POWER]
+  /// feature reports the instantaneous power, or the average power if the driver provides only
+  /// that. Temperatures and fans may also report a sensor fault, see [SubfeatureType#TEMP_FAULT]
+  /// and [SubfeatureType#FAN_FAULT].
+  ///
+  /// @return the main subfeature, empty if the feature has none or its type is unknown
+  default Optional<Subfeature> input() {
+    return switch (type()) {
+      case IN -> subfeature(SubfeatureType.IN_INPUT);
+      case FAN -> subfeature(SubfeatureType.FAN_INPUT);
+      case TEMP -> subfeature(SubfeatureType.TEMP_INPUT);
+      case POWER -> subfeature(SubfeatureType.POWER_INPUT)
+          .or(() -> subfeature(SubfeatureType.POWER_AVERAGE));
+      case ENERGY -> subfeature(SubfeatureType.ENERGY_INPUT);
+      case CURR -> subfeature(SubfeatureType.CURR_INPUT);
+      case HUMIDITY -> subfeature(SubfeatureType.HUMIDITY_INPUT);
+      case PWM -> subfeature(SubfeatureType.PWM_IO);
+      case VID -> subfeature(SubfeatureType.VID);
+      case INTRUSION -> subfeature(SubfeatureType.INTRUSION_ALARM);
+      case BEEP_ENABLE -> subfeature(SubfeatureType.BEEP_ENABLE);
+      case FREQ -> subfeature(SubfeatureType.FREQ_INPUT);
+      case UNKNOWN -> Optional.empty();
+    };
+  }
 }
