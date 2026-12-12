@@ -21,6 +21,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class LookupTest {
 
@@ -123,6 +125,65 @@ class LookupTest {
   @Test
   void subfeature_returnsFirstMatch() {
     assertThat(TEMP1.subfeature(SubfeatureType.TEMP_CRIT)).containsSame(TEMP1_CRIT);
+  }
+
+  /// the main value chosen by `print_chip_*` in lm-sensors `prog/sensors/chips.c`
+  @ParameterizedTest
+  @CsvSource({
+      "IN, IN_INPUT",
+      "FAN, FAN_INPUT",
+      "TEMP, TEMP_INPUT",
+      "POWER, POWER_INPUT",
+      "ENERGY, ENERGY_INPUT",
+      "CURR, CURR_INPUT",
+      "HUMIDITY, HUMIDITY_INPUT",
+      "PWM, PWM_IO",
+      "FREQ, FREQ_INPUT",
+      "VID, VID",
+      "INTRUSION, INTRUSION_ALARM",
+      "BEEP_ENABLE, BEEP_ENABLE"
+  })
+  void input_findsMainValueOfType(FeatureType type, SubfeatureType inputType) {
+    // GIVEN: a limit listed before the input
+    var input = new TestSubfeature("x1_input", inputType);
+    var feature = new TestFeature("x1", "x1", type,
+        List.of(new TestSubfeature("x1_beep", SubfeatureType.TEMP_BEEP), input));
+
+    // WHEN-THEN
+    assertThat(feature.input()).containsSame(input);
+  }
+
+  @Test
+  void input_power_fallsBackToAverage() {
+    var average = new TestSubfeature("power1_average", SubfeatureType.POWER_AVERAGE);
+    var feature = new TestFeature("power1", "power1", FeatureType.POWER, List.of(average));
+
+    assertThat(feature.input()).containsSame(average);
+  }
+
+  @Test
+  void input_power_prefersInstantaneous() {
+    var input = new TestSubfeature("power1_input", SubfeatureType.POWER_INPUT);
+    var feature = new TestFeature("power1", "power1", FeatureType.POWER, List.of(
+        new TestSubfeature("power1_average", SubfeatureType.POWER_AVERAGE), input));
+
+    assertThat(feature.input()).containsSame(input);
+  }
+
+  @Test
+  void input_emptyWhenMissing() {
+    var feature = new TestFeature("temp1", "temp1", FeatureType.TEMP,
+        List.of(new TestSubfeature("temp1_fault", SubfeatureType.TEMP_FAULT)));
+
+    assertThat(feature.input()).isEmpty();
+  }
+
+  @Test
+  void input_emptyForUnknownType() {
+    var feature = new TestFeature("foo1", "foo1", FeatureType.UNKNOWN,
+        List.of(new TestSubfeature("foo1_input", SubfeatureType.UNKNOWN)));
+
+    assertThat(feature.input()).isEmpty();
   }
 
   @Test
