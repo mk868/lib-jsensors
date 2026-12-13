@@ -2,7 +2,6 @@ package eu.softpol.lib.jsensorsexamples.basics;
 
 import eu.softpol.lib.jsensors.FeatureType;
 import eu.softpol.lib.jsensors.JSensors;
-import eu.softpol.lib.jsensors.SubfeatureType;
 
 /// Prints the CPU temperature: the first temperature of the `coretemp` (Intel) or `k10temp` (AMD)
 /// chip, i.e. `Package id 0` or `Tctl`
@@ -15,7 +14,7 @@ public class CpuTemperature {
         .filter(chip -> chip.name().startsWith("coretemp") || chip.name().startsWith("k10temp"))
         .flatMap(chip -> chip.features().stream())
         .filter(feature -> feature.type() == FeatureType.TEMP)
-        .flatMap(feature -> feature.subfeature(SubfeatureType.TEMP_INPUT).stream())
+        .flatMap(feature -> feature.input().stream())
         .findFirst();
 
     if (input.isEmpty()) {
