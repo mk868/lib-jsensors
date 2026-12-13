@@ -30,7 +30,7 @@ Add the library to your project:
 <dependency>
   <groupId>eu.soft-pol.lib.jsensors</groupId>
   <artifactId>jsensors</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
 </dependency>
 ```
 
