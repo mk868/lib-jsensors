@@ -14,6 +14,7 @@ Key features:
 * JPMS
 * JSpecify annotations
 * Thread-safe
+* [GraalVM Native Image](#graalvm-native-image) support
 
 The API allows you to:
 
@@ -47,13 +48,12 @@ The sample code printing all temperatures:
 ```java
 import eu.softpol.lib.jsensors.FeatureType;
 import eu.softpol.lib.jsensors.JSensors;
-import eu.softpol.lib.jsensors.SubfeatureType;
 
 public static void main(final String[] args) {
   for (var chip : JSensors.getInstance().chips()) {
     for (var feature : chip.features()) {
       if (feature.type() == FeatureType.TEMP) {
-        feature.subfeature(SubfeatureType.TEMP_INPUT).ifPresent(input ->
+        feature.input().ifPresent(input ->
             System.out.printf("%s %s: %.1f°C%n", chip.name(), feature.label(), input.read()));
       }
     }
@@ -116,3 +116,20 @@ directory:
 ```shell
 export LD_LIBRARY_PATH=/opt/lm-sensors/lib
 ```
+
+## GraalVM Native Image
+
+JSensors can be compiled into a native executable
+with [GraalVM Native Image](https://www.graalvm.org/latest/reference-manual/native-image/) 25 or
+newer, where the FFM API is enabled by default.
+
+Grant native access at build time, e.g. when the application is on the class path:
+
+```shell
+native-image --enable-native-access=ALL-UNNAMED -cp app.jar:jsensors.jar com.example.Main
+```
+
+On the module path use `--enable-native-access=eu.softpol.lib.jsensors` instead.
+
+The native executable loads libsensors the same way as the JVM, see
+[Loading libsensors](#loading-libsensors).

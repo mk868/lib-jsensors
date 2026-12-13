@@ -1,23 +1,16 @@
 package eu.softpol.lib.jsensorsexamples.basics;
 
 import static eu.softpol.lib.jsensors.SubfeatureType.CURR_CRIT;
-import static eu.softpol.lib.jsensors.SubfeatureType.CURR_INPUT;
 import static eu.softpol.lib.jsensors.SubfeatureType.CURR_MAX;
 import static eu.softpol.lib.jsensors.SubfeatureType.CURR_MIN;
-import static eu.softpol.lib.jsensors.SubfeatureType.ENERGY_INPUT;
-import static eu.softpol.lib.jsensors.SubfeatureType.FAN_INPUT;
 import static eu.softpol.lib.jsensors.SubfeatureType.FAN_MAX;
 import static eu.softpol.lib.jsensors.SubfeatureType.FAN_MIN;
-import static eu.softpol.lib.jsensors.SubfeatureType.HUMIDITY_INPUT;
 import static eu.softpol.lib.jsensors.SubfeatureType.IN_CRIT;
-import static eu.softpol.lib.jsensors.SubfeatureType.IN_INPUT;
 import static eu.softpol.lib.jsensors.SubfeatureType.IN_MAX;
 import static eu.softpol.lib.jsensors.SubfeatureType.IN_MIN;
 import static eu.softpol.lib.jsensors.SubfeatureType.POWER_CRIT;
-import static eu.softpol.lib.jsensors.SubfeatureType.POWER_INPUT;
 import static eu.softpol.lib.jsensors.SubfeatureType.POWER_MAX;
 import static eu.softpol.lib.jsensors.SubfeatureType.TEMP_CRIT;
-import static eu.softpol.lib.jsensors.SubfeatureType.TEMP_INPUT;
 import static eu.softpol.lib.jsensors.SubfeatureType.TEMP_MAX;
 import static eu.softpol.lib.jsensors.SubfeatureType.TEMP_MIN;
 
@@ -49,13 +42,15 @@ public class Sensors {
   private static void printFeature(Feature feature) {
     System.out.printf("%-15s", feature.label() + ":");
     switch (feature.type()) {
-      case TEMP -> print(feature, TEMP_INPUT, List.of(TEMP_MIN, TEMP_MAX, TEMP_CRIT), "°C", 1);
-      case IN -> print(feature, IN_INPUT, List.of(IN_MIN, IN_MAX, IN_CRIT), " V", 2);
-      case CURR -> print(feature, CURR_INPUT, List.of(CURR_MIN, CURR_MAX, CURR_CRIT), " A", 3);
-      case FAN -> print(feature, FAN_INPUT, List.of(FAN_MIN, FAN_MAX), " RPM", 0);
-      case POWER -> print(feature, POWER_INPUT, List.of(POWER_MAX, POWER_CRIT), " W", 2);
-      case ENERGY -> print(feature, ENERGY_INPUT, List.of(), " J", 2);
-      case HUMIDITY -> print(feature, HUMIDITY_INPUT, List.of(), " %RH", 1);
+      case TEMP -> print(feature, List.of(TEMP_MIN, TEMP_MAX, TEMP_CRIT), "°C", 1);
+      case IN -> print(feature, List.of(IN_MIN, IN_MAX, IN_CRIT), " V", 2);
+      case CURR -> print(feature, List.of(CURR_MIN, CURR_MAX, CURR_CRIT), " A", 3);
+      case FAN -> print(feature, List.of(FAN_MIN, FAN_MAX), " RPM", 0);
+      case POWER -> print(feature, List.of(POWER_MAX, POWER_CRIT), " W", 2);
+      case ENERGY -> print(feature, List.of(), " J", 2);
+      case HUMIDITY -> print(feature, List.of(), " %RH", 1);
+      case PWM -> print(feature, List.of(), "%", 0);
+      case FREQ -> print(feature, List.of(), " Hz", 0);
       default -> feature.subfeatures().stream()
           .filter(Subfeature::readable)
           .forEach(s -> System.out.printf("%s=%s ", s.type(), value(s, "", 3)));
@@ -68,9 +63,10 @@ public class Sensors {
     System.out.println();
   }
 
-  private static void print(Feature feature, SubfeatureType input,
-      List<SubfeatureType> limits, String unit, int decimals) {
-    feature.subfeature(input)
+  /// Prints the main value of the feature followed by its limits
+  private static void print(Feature feature, List<SubfeatureType> limits, String unit,
+      int decimals) {
+    feature.input()
         .ifPresent(s -> System.out.print(value(s, unit, decimals)));
     var joiner = new StringJoiner(", ", "  (", ")").setEmptyValue("");
     for (var limit : limits) {
